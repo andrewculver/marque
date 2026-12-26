@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- What Marque is allowed to do: to read and write what it is given,
+	     and nothing else. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- The documents the user opens, and the folders the user gives it. -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<!-- To keep those folders, and stylesheets that were added, for the
+	     next time it is opened. -->
+	<key>com.apple.security.files.bookmarks.app-scope</key>
+	<true/>
+	<!-- An image or a font from the web, in a document or a stylesheet. -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+</dict>
+</plist>

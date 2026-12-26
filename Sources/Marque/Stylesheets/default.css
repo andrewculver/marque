@@ -1,0 +1,333 @@
+/*
+ * Marque: the built-in stylesheet.
+ *
+ * This is what a document looks like until you pick another stylesheet for
+ * it from View > Stylesheet. Stylesheets are in three kinds of places:
+ *
+ *   1. Your library: the Marque folder in iCloud Drive. New Stylesheet...,
+ *      Duplicate Stylesheet... and Import Stylesheet... put files there.
+ *   2. Linked files: CSS files that stay where they are, such as the
+ *      stylesheet your site is built with. Link Stylesheet... adds one.
+ *   3. In the app. Those are part of it and cannot be changed: to change
+ *      how documents look, make a stylesheet of your own with New
+ *      Stylesheet... It starts as a copy of this one.
+ *
+ * The stylesheet you pick for a document is also the one for the other
+ * documents in its folder, and in the folders inside it.
+ *
+ * The page your stylesheet styles is:
+ *
+ *   <body>
+ *     <div class="marque-document markdown-body" contenteditable> ... </div>
+ *   </body>
+ *
+ * To give that element the classes your site's CSS expects, put a line like
+ * the next one in a comment near the top of your stylesheet:
+ *
+ *   marque-content-class: prose post-body
+ *
+ * A stylesheet of yours replaces this one. To build on this one instead,
+ * start yours with:
+ *
+ *   @import url("marque://app/stylesheets/default.css");
+ */
+
+:root {
+  color-scheme: light dark;
+
+  --text: #1d1d1f;
+  --text-soft: #515154;
+  --text-faint: #86868b;
+  --page: #ffffff;
+  --accent: #0b6bcb;
+  --line: #e3e3e8;
+  --fill: #f5f5f7;
+  --fill-strong: #ececf0;
+  --mark: #fff3b8;
+
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #f2f2f4;
+    --text-soft: #b4b4bb;
+    --text-faint: #7d7d85;
+    --page: #1c1c1e;
+    --accent: #5aa9ff;
+    --line: #38383c;
+    --fill: #262629;
+    --fill-strong: #303034;
+    --mark: #5c4d00;
+  }
+}
+
+html {
+  background: var(--page);
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 16.5px/1.68 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+.marque-document {
+  box-sizing: border-box;
+  max-width: 47rem;
+  margin: 0 auto;
+  padding: 3.25rem 2.5rem 7rem;
+  overflow-wrap: break-word;
+}
+
+.marque-document > :first-child {
+  margin-top: 0;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+/* Headings */
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 2.1em 0 0.6em;
+  font-family: var(--display);
+  font-weight: 650;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+h1 {
+  margin-bottom: 0.7em;
+  font-size: 2.15em;
+  font-weight: 700;
+  letter-spacing: -0.024em;
+}
+
+h2 {
+  font-size: 1.5em;
+  letter-spacing: -0.018em;
+}
+
+h3 {
+  font-size: 1.2em;
+}
+
+h4 {
+  font-size: 1em;
+}
+
+h5,
+h6 {
+  color: var(--text-soft);
+  font-size: 0.84em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+h1 + h2,
+h2 + h3,
+h3 + h4 {
+  margin-top: 1em;
+}
+
+/* Text */
+
+p,
+ul,
+ol,
+blockquote,
+pre,
+table,
+figure {
+  margin: 0 0 1.15em;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+strong {
+  font-weight: 650;
+}
+
+del {
+  color: var(--text-faint);
+}
+
+mark {
+  padding: 0.05em 0.2em;
+  border-radius: 3px;
+  background: var(--mark);
+  color: inherit;
+}
+
+sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+/* Lists */
+
+ul,
+ol {
+  padding-left: 1.6em;
+}
+
+li {
+  margin: 0.3em 0;
+}
+
+li > p {
+  margin-bottom: 0.6em;
+}
+
+li > ul,
+li > ol {
+  margin: 0.3em 0 0.4em;
+}
+
+li::marker {
+  color: var(--text-faint);
+}
+
+ol > li::marker {
+  font-variant-numeric: tabular-nums;
+}
+
+li[data-checked="true"] > p {
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+/* Quotes */
+
+blockquote {
+  padding: 0.1em 0 0.1em 1.2em;
+  border-left: 3px solid var(--line);
+  color: var(--text-soft);
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* Code */
+
+code {
+  padding: 0.14em 0.38em;
+  border-radius: 5px;
+  background: var(--fill-strong);
+  font: 0.87em/1.4 var(--mono);
+  font-variant-ligatures: none;
+}
+
+pre {
+  padding: 1.05em 1.25em;
+  border-radius: 10px;
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: 0.84em/1.6 var(--mono);
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+pre code {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+}
+
+kbd {
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--page);
+  font: 0.82em/1.4 var(--mono);
+}
+
+/* Rules, images, tables */
+
+hr {
+  height: 1px;
+  margin: 2.6em 0;
+  border: 0;
+  background: var(--line);
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94em;
+  line-height: 1.5;
+}
+
+th,
+td {
+  padding: 0.6em 0.85em;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  border-bottom-color: color-mix(in srgb, var(--text) 30%, var(--line));
+  color: var(--text-soft);
+  font-size: 0.86em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Footnotes */
+
+[data-type="footnote_definition"] {
+  color: var(--text-soft);
+  font-size: 0.9em;
+}
+
+@media (max-width: 34rem) {
+  .marque-document {
+    padding: 2rem 1.25rem 5rem;
+  }
+}
+
+@media print {
+  html {
+    background: none;
+  }
+
+  .marque-document {
+    max-width: none;
+    padding: 0;
+  }
+}

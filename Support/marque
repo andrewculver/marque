@@ -1,0 +1,186 @@
+#!/bin/sh
+# marque: open markdown files in Marque from a terminal.
+#
+#   marque notes/layout.md     opens the file
+#   marque .                   gives Marque a folder to read
+#
+# With a file goes its project: the nearest folder above it that is a git
+# repository, or else the folder the file is in. Marque is handed the
+# project along with the file, so that the images and the links work with
+# nothing to click.
+#
+# This file lives in Marque.app/Contents/Resources/bin. To have it on the
+# PATH:
+#
+#   sudo mkdir -p /usr/local/bin
+#   sudo ln -sf /Applications/Marque.app/Contents/Resources/bin/marque /usr/local/bin/marque
+
+set -eu
+
+usage() {
+  cat <<'EOF'
+usage: marque [-g] [-n] [file.md | folder] ...
+
+  file.md   Open it. Marque is also given the file's project to read: the
+            nearest folder above it that is a git repository, or else the
+            folder the file is in.
+  folder    Give Marque the folder to read. Nothing is opened.
+
+  -g, --background   Do not bring Marque to the front.
+  -n, --dry-run      Say what would be given and opened, and do nothing.
+  -h, --help         This.
+
+With nothing to open, Marque is brought to the front.
+EOF
+}
+
+fail() {
+  echo "marque: $1" >&2
+  exit 1
+}
+
+background=""
+dry=""
+while [ $# -gt 0 ]; do
+  case $1 in
+    -g | --background) background=1 ;;
+    -n | --dry-run) dry=1 ;;
+    -h | --help) usage; exit 0 ;;
+    --) shift; break ;;
+    -?*) echo "marque: unknown option $1" >&2; usage >&2; exit 2 ;;
+    *) break ;;
+  esac
+  shift
+done
+
+# --- Which Marque ------------------------------------------------------------
+
+# The app this file is in, through whatever links lead to it.
+self=$0
+while [ -L "$self" ]; do
+  target=$(readlink "$self")
+  case $target in
+    /*) self=$target ;;
+    *) self=$(dirname "$self")/$target ;;
+  esac
+done
+here=$(cd "$(dirname "$self")" && pwd -P)
+
+app=${MARQUE_APP:-}
+if [ -z "$app" ]; then
+  case $here in
+    */Contents/Resources/bin) app=${here%/Contents/Resources/bin} ;;
+  esac
+fi
+
+# --- What to hand over -------------------------------------------------------
+
+home=$(cd "${HOME:-/}" 2>/dev/null && pwd -P) || home=/
+
+# The path of $1 from the root of the disk, with the links in its folders
+# followed.
+absolute() {
+  if [ -d "$1" ]; then
+    (cd "$1" && pwd -P)
+  else
+    directory=$(cd "$(dirname "$1")" 2>/dev/null && pwd -P) || return 1
+    printf '%s/%s\n' "${directory%/}" "$(basename "$1")"
+  fi
+}
+
+is_markdown() {
+  case $(printf '%s' "${1##*.}" | tr '[:upper:]' '[:lower:]') in
+    md | markdown | mdown | mkd | mkdn | mdwn) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+# The folder that goes with the file $1: its project, as Marque finds one,
+# or else the folder it is in. Nothing when that would be the home folder or
+# a folder above it: those are given by name, and not by the way.
+folder_for() {
+  own=$(dirname "$1")
+  found=""
+  directory=$own
+  while [ -n "$directory" ] && [ "$directory" != "/" ]; do
+    if [ "$directory" != "$home" ] && [ -e "$directory/.git" ]; then
+      found=$directory
+      break
+    fi
+    directory=$(dirname "$directory")
+  done
+  [ -n "$found" ] || found=$own
+  case "$home/" in
+    "${found%/}"/*) return 0 ;;
+  esac
+  printf '%s\n' "$found"
+}
+
+# Every argument, checked, and as a whole path.
+count=$#
+i=0
+while [ "$i" -lt "$count" ]; do
+  given=$1
+  shift
+  [ -e "$given" ] || fail "$given does not exist"
+  path=$(absolute "$given") || fail "$given cannot be reached"
+  if [ ! -d "$path" ]; then
+    is_markdown "$path" || fail "$given is not a markdown file. Marque opens .md and .markdown files."
+  fi
+  set -- "$@" "$path"
+  i=$((i + 1))
+done
+
+# The folders to give, each once, and the files to open.
+newline='
+'
+folders=""
+files=0
+i=0
+while [ "$i" -lt "$count" ]; do
+  path=$1
+  shift
+  if [ -d "$path" ]; then
+    folder=$path
+  else
+    folder=$(folder_for "$path")
+    files=$((files + 1))
+    set -- "$@" "$path"
+  fi
+  if [ -n "$folder" ]; then
+    case "$newline$folders$newline" in
+      *"$newline$folder$newline"*) ;;
+      *) folders="$folders$newline$folder" ;;
+    esac
+  fi
+  i=$((i + 1))
+done
+folders=${folders#"$newline"}
+
+if [ -n "$dry" ]; then
+  [ -z "$folders" ] || printf '%s\n' "$folders" | sed 's/^/give  /'
+  for path in "$@"; do printf 'open  %s\n' "$path"; done
+  exit 0
+fi
+
+# The folders first: a document that arrives after its project is shown in
+# the project's stylesheet from the start.
+if [ -n "$folders" ]; then
+  saved=$IFS
+  IFS=$newline
+  set -f
+  # shellcheck disable=SC2086
+  set -- $folders "$@"
+  set +f
+  IFS=$saved
+fi
+
+if [ -n "$app" ]; then
+  open ${background:+-g} -a "$app" "$@"
+else
+  open ${background:+-g} -a Marque "$@"
+fi
+
+if [ "$files" -eq 0 ] && [ -n "$folders" ]; then
+  printf '%s\n' "$folders" | sed 's/^/marque: Marque can read /' >&2
+fi

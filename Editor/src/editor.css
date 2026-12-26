@@ -1,0 +1,167 @@
+/*
+ * Functional styles for the editor: what it needs to work, whatever
+ * stylesheet the document is written in. How the document looks is the
+ * business of the theme (the built-in stylesheet, or the user's own), which
+ * loads after this file.
+ */
+
+@import "@milkdown/kit/prose/view/style/prosemirror.css";
+@import "@milkdown/kit/prose/gapcursor/style/gapcursor.css";
+@import "@milkdown/kit/prose/tables/style/tables.css";
+
+:root {
+  --marque-chrome: color-mix(in srgb, currentColor 55%, transparent);
+  --marque-chrome-line: color-mix(in srgb, currentColor 18%, transparent);
+  --marque-chrome-fill: color-mix(in srgb, currentColor 6%, transparent);
+  --marque-chrome-font: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+#marque-root,
+.milkdown {
+  display: contents;
+}
+
+.ProseMirror {
+  outline: none;
+  /* The document is at least as tall as the window, so a click anywhere
+     below the last line still lands in it. */
+  min-height: 60vh;
+}
+
+/* A picture of the whole document is as tall as the document. */
+.marque-screenshot .ProseMirror {
+  min-height: 0;
+}
+
+.ProseMirror a {
+  cursor: pointer;
+}
+
+.ProseMirror img {
+  max-width: 100%;
+}
+
+.ProseMirror img.ProseMirror-selectednode,
+.ProseMirror hr.ProseMirror-selectednode,
+.ProseMirror span[data-type="html"].ProseMirror-selectednode {
+  outline: 2px solid Highlight;
+  outline: 2px solid color-mix(in srgb, AccentColor 70%, transparent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* An empty document. */
+.ProseMirror > p:only-child:has(> br.ProseMirror-trailingBreak:only-child)::before {
+  content: "Start writing…";
+  float: left;
+  height: 0;
+  color: var(--marque-chrome);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/*
+ * Lists. A markdown list is tight or loose. Online, the items of a tight
+ * list have no paragraph inside. Here every item has one, so its margins
+ * are taken away to look the same.
+ */
+.ProseMirror li[data-spread="false"] > p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.ProseMirror li[data-item-type="task"] {
+  list-style: none;
+}
+
+.ProseMirror li[data-item-type="task"] > input.milkdown-task-checkbox {
+  position: absolute;
+  inset-inline-start: -1.45em;
+  top: calc((1lh - 0.95em) / 2);
+  width: 0.95em;
+  height: 0.95em;
+  margin: 0;
+  /* `em` and `lh` are then the ones of the list item. */
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Tables. Online a cell holds its text directly, with no paragraph. */
+.ProseMirror th > p,
+.ProseMirror td > p {
+  margin: 0;
+}
+
+.ProseMirror .selectedCell::after {
+  background: color-mix(in srgb, AccentColor 22%, transparent);
+}
+
+/*
+ * Front matter. It is not part of the page online, so it is drawn as a
+ * quiet note of the editor's own and not as a code block of the theme. To
+ * hide it: `pre[data-type="frontmatter"] { display: none !important }`.
+ */
+.ProseMirror > pre[data-type="frontmatter"] {
+  all: revert;
+  display: block;
+  position: relative;
+  margin: 0 0 2em;
+  padding: 1.9em 1em 0.8em;
+  border: 1px dashed var(--marque-chrome-line);
+  border-radius: 8px;
+  background: none;
+  color: var(--marque-chrome);
+  font: 12px/1.6 var(--marque-chrome-font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ProseMirror > pre[data-type="frontmatter"] > code {
+  all: unset;
+}
+
+.ProseMirror > pre[data-type="frontmatter"]::before {
+  content: "FRONT MATTER";
+  position: absolute;
+  top: 0.75em;
+  left: 1.1em;
+  font: 600 9.5px/1 -apple-system, system-ui, sans-serif;
+  letter-spacing: 0.09em;
+  opacity: 0.75;
+}
+
+.ProseMirror > pre[data-type="frontmatter"][data-format="toml"]::before {
+  content: "FRONT MATTER · TOML";
+}
+
+/* Raw HTML that is shown as its source, and HTML comments. */
+.ProseMirror .marque-html-source,
+.ProseMirror .marque-html-comment {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--marque-chrome-fill);
+  color: var(--marque-chrome);
+  font: 0.82em/1.4 var(--marque-chrome-font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ProseMirror .marque-html-comment {
+  background: none;
+  opacity: 0.7;
+}
+
+/* The two tags of `<kbd>…</kbd>`: the text between them is drawn as the
+   element, and the tags show while the caret is there to edit them. */
+.ProseMirror .marque-html-tag:not(.marque-html-tag-active) {
+  display: none;
+}
+
+/* Raw HTML that is drawn: a `<div>` is a block, an `<img>` is in the line. */
+.ProseMirror .marque-html-block {
+  display: block;
+}

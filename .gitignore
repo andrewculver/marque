@@ -1,0 +1,10 @@
+.build/
+build/
+Editor/node_modules/
+Editor/dist/
+.DS_Store
+*.xcodeproj
+.swiftpm/
+
+# What is your own about building on this Mac.
+Local.mk

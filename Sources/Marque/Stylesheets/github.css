@@ -1,0 +1,354 @@
+/*
+ * GitHub: a page the way GitHub shows markdown.
+ *
+ * The same type, sizes, spacing and colors as a README on github.com, by
+ * day and by night, so that a document can be written as it will look
+ * there. It is written for Marque and is not GitHub's own stylesheet: what
+ * GitHub adds to a page itself, such as the links beside headings, the
+ * colors of code and the boxes of alerts, is not here.
+ *
+ * This stylesheet is part of the app. To change it, make a copy of your own
+ * with View > Stylesheet > Duplicate Stylesheet...
+ */
+
+:root {
+  color-scheme: light dark;
+
+  --text: #1f2328;
+  --text-muted: #59636e;
+  --page: #ffffff;
+  --page-muted: #f6f8fa;
+  --line: #d1d9e0;
+  --line-muted: rgb(209 217 224 / 0.7);
+  --link: #0969da;
+  --code: rgb(129 139 152 / 0.12);
+  --mark: #fff8c5;
+
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #f0f6fc;
+    --text-muted: #9198a1;
+    --page: #0d1117;
+    --page-muted: #151b23;
+    --line: #3d444d;
+    --line-muted: rgb(61 68 77 / 0.7);
+    --link: #4493f8;
+    --code: rgb(101 108 118 / 0.2);
+    --mark: rgb(187 128 9 / 0.15);
+  }
+}
+
+html {
+  background: var(--page);
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 16px/1.5 var(--sans);
+}
+
+.markdown-body {
+  box-sizing: border-box;
+  min-width: 200px;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 45px;
+  overflow-wrap: break-word;
+}
+
+.markdown-body > :first-child {
+  margin-top: 0;
+}
+
+.markdown-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Headings */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 24px 0 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h1 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--line-muted);
+  font-size: 2em;
+}
+
+h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--line-muted);
+  font-size: 1.5em;
+}
+
+h3 {
+  font-size: 1.25em;
+}
+
+h4 {
+  font-size: 1em;
+}
+
+h5 {
+  font-size: 0.875em;
+}
+
+h6 {
+  color: var(--text-muted);
+  font-size: 0.85em;
+}
+
+/* Text */
+
+p,
+blockquote,
+ul,
+ol,
+dl,
+table,
+pre,
+details {
+  margin: 0 0 16px;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+b,
+strong {
+  font-weight: 600;
+}
+
+mark {
+  background: var(--mark);
+  color: var(--text);
+}
+
+sub,
+sup {
+  position: relative;
+  font-size: 75%;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/* Lists */
+
+ul,
+ol {
+  padding-left: 2em;
+}
+
+ul ul,
+ul ol,
+ol ol,
+ol ul {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+li + li {
+  margin-top: 0.25em;
+}
+
+li > p {
+  margin-top: 16px;
+}
+
+ol ol,
+ul ol {
+  list-style-type: lower-roman;
+}
+
+ol ol ol,
+ol ul ol,
+ul ol ol,
+ul ul ol {
+  list-style-type: lower-alpha;
+}
+
+dl {
+  padding: 0;
+}
+
+dt {
+  margin-top: 16px;
+  font-style: italic;
+  font-weight: 600;
+}
+
+dd {
+  margin: 0 0 16px;
+  padding: 0 16px;
+}
+
+/* Quotes */
+
+blockquote {
+  padding: 0 1em;
+  border-left: 0.25em solid var(--line);
+  color: var(--text-muted);
+}
+
+blockquote > :first-child {
+  margin-top: 0;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* Code */
+
+code,
+tt,
+samp {
+  margin: 0;
+  padding: 0.2em 0.4em;
+  border-radius: 6px;
+  background: var(--code);
+  font: 85%/1.5 var(--mono);
+  white-space: break-spaces;
+}
+
+del code {
+  text-decoration: inherit;
+}
+
+pre {
+  padding: 16px;
+  border-radius: 6px;
+  background: var(--page-muted);
+  color: var(--text);
+  font: 85%/1.45 var(--mono);
+  overflow: auto;
+  overflow-wrap: normal;
+}
+
+pre code {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.25rem;
+  border: 1px solid var(--line-muted);
+  border-radius: 6px;
+  background: var(--page-muted);
+  box-shadow: inset 0 -1px 0 var(--line-muted);
+  color: var(--text);
+  font: 11px/10px var(--mono);
+  vertical-align: middle;
+}
+
+/* Rules, images, tables */
+
+hr {
+  box-sizing: content-box;
+  height: 0.25em;
+  margin: 24px 0;
+  padding: 0;
+  border: 0;
+  background: var(--line);
+  overflow: hidden;
+}
+
+img,
+video {
+  box-sizing: content-box;
+  max-width: 100%;
+  height: auto;
+}
+
+/* As wide as what is in it, and no wider than the page. Said for the
+   element of the document, so that it holds in the editor, where a table is
+   otherwise as wide as the page. */
+.markdown-body table {
+  width: max-content;
+  max-width: 100%;
+  border-spacing: 0;
+  border-collapse: collapse;
+  font-variant: tabular-nums;
+  table-layout: auto;
+}
+
+th,
+td {
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+}
+
+th {
+  font-weight: 600;
+}
+
+tr {
+  border-top: 1px solid var(--line-muted);
+  background: var(--page);
+}
+
+/* Every second row under the headings. The row of headings is the first
+   row of the table here, and is counted. */
+tr:nth-child(2n + 3) {
+  background: var(--page-muted);
+}
+
+/* Footnotes */
+
+[data-type="footnote_definition"] {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 767px) {
+  .markdown-body {
+    padding: 15px;
+  }
+}
+
+@media print {
+  html {
+    background: none;
+  }
+
+  .markdown-body {
+    max-width: none;
+    padding: 0;
+  }
+}

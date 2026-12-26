@@ -1,0 +1,111 @@
+/*
+ * A second stylesheet for the same pages: a manuscript to draft in, in
+ * place of the page it will be. Pick it from View > Stylesheet.
+ *
+ * marque-content-class: post
+ */
+
+:root {
+  color-scheme: light dark;
+  --ink: #26221d;
+  --soft: #7a7268;
+  --paper: #fdfcf8;
+  --rule: #ddd6ca;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8e2d8;
+    --soft: #9b9287;
+    --paper: #1d1b19;
+    --rule: #3b3732;
+  }
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 15px/1.95 "SF Mono", ui-monospace, Menlo, monospace;
+}
+
+.post {
+  max-width: 68ch;
+  margin: 0 auto;
+  padding: 4rem 2rem 8rem;
+}
+
+.post h1,
+.post h2,
+.post h3 {
+  margin: 2.4em 0 0.8em;
+  font-size: 1em;
+  font-weight: 700;
+}
+
+.post h1 {
+  margin-top: 0;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.post h2 {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.post p,
+.post ul,
+.post ol,
+.post blockquote,
+.post pre,
+.post table {
+  margin: 0 0 1.95em;
+}
+
+.post a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.3em;
+}
+
+.post blockquote {
+  margin-left: 0;
+  padding-left: 2ch;
+  border-left: 1px solid var(--rule);
+  color: var(--soft);
+}
+
+.post code,
+.post pre {
+  font: inherit;
+  color: var(--soft);
+}
+
+.post hr {
+  margin: 3em 0;
+  border: 0;
+  border-top: 1px dashed var(--rule);
+}
+
+.post img {
+  max-width: 100%;
+  filter: grayscale(1);
+  opacity: 0.85;
+}
+
+.post table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.post th,
+.post td {
+  padding: 0.2em 1ch 0.2em 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}

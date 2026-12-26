@@ -1,0 +1,171 @@
+/*
+ * The stylesheet of this example project. Link it with View > Stylesheet >
+ * Link Stylesheet..., and every markdown file in this folder and the folders
+ * inside it is shown in it.
+ *
+ * marque-content-class: post
+ *
+ * In a real project this file is the CSS of your site, so that a document
+ * looks in Marque the way it looks online.
+ */
+
+:root {
+  color-scheme: light dark;
+  --ink: #2b2118;
+  --soft: #6f6255;
+  --paper: #fbf7f0;
+  --rule: #e4d9c8;
+  --accent: #b4441a;
+  --wash: #f3ebde;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #eee5d8;
+    --soft: #a99c8c;
+    --paper: #1f1b17;
+    --rule: #3a332b;
+    --accent: #f08a5d;
+    --wash: #2a2520;
+  }
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 19px/1.7 "Iowan Old Style", "Palatino Nova", Palatino, Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.post {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 4rem 2rem 8rem;
+}
+
+.post h1,
+.post h2,
+.post h3 {
+  font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.post h1 {
+  margin: 0 0 0.4em;
+  font-size: 2.6em;
+  font-weight: 700;
+}
+
+.post h1::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.5em;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.post h2 {
+  margin: 2.2em 0 0.5em;
+  font-size: 1.35em;
+  font-weight: 600;
+}
+
+.post h3 {
+  margin: 1.8em 0 0.4em;
+  color: var(--soft);
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.post p,
+.post ul,
+.post ol,
+.post blockquote,
+.post pre,
+.post table {
+  margin: 0 0 1.2em;
+}
+
+.post a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.post a:hover {
+  border-bottom-color: currentColor;
+}
+
+.post blockquote {
+  margin-left: 0;
+  padding-left: 1.2em;
+  border-left: 3px solid var(--accent);
+  color: var(--soft);
+  font-style: italic;
+}
+
+.post code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--wash);
+  font: 0.8em/1.5 ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.post pre {
+  padding: 1em 1.2em;
+  border-radius: 8px;
+  background: var(--wash);
+  overflow-x: auto;
+}
+
+.post pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.78em;
+}
+
+.post hr {
+  width: 6rem;
+  height: 1px;
+  margin: 3em auto;
+  border: 0;
+  background: var(--rule);
+}
+
+.post img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+.post table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.post th,
+.post td {
+  padding: 0.5em 0.75em;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+.post th {
+  font-family: "Avenir Next", Avenir, sans-serif;
+  font-size: 0.82em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.post li {
+  margin: 0.25em 0;
+}

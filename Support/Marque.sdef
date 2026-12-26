@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
+<dictionary title="Marque Terminology" xmlns:xi="http://www.w3.org/2003/XInclude">
+
+	<!-- open, close, save, quit, count, and the documents and windows of the app. -->
+	<xi:include href="file:///System/Library/ScriptingDefinitions/CocoaStandard.sdef" xpointer="xpointer(/dictionary/suite)"/>
+
+	<suite name="Marque Suite" code="Marq" description="What Marque does for a script, and for an agent that is designing a page.">
+
+		<class-extension extends="document" description="A markdown document in a window of Marque.">
+			<cocoa class="MarkdownDocument"/>
+			<property name="markdown" code="Mmkd" type="text" description="The markdown of the document, with the changes that are not saved yet.">
+				<cocoa key="scriptMarkdown"/>
+			</property>
+			<property name="editor" code="Medt" type="text" description="The editor its window shows: “styled” or “markdown”.">
+				<cocoa key="scriptEditor"/>
+			</property>
+			<property name="stylesheet" code="Msty" type="text" access="r" description="The path of the stylesheet the document is shown in, or “built-in” for the one that is part of Marque.">
+				<cocoa key="scriptStylesheet"/>
+			</property>
+		</class-extension>
+
+		<command name="screenshot" code="MarqShot" description="Write a picture of a whole markdown document, as Marque shows it styled, to a PNG file. The whole document is pictured, however long. Nothing on screen changes, and the document does not have to be open. The result is the path of the picture.">
+			<cocoa class="MarqueScreenshotCommand"/>
+			<direct-parameter description="The markdown file, or a document that is open.">
+				<type type="file"/>
+				<type type="text"/>
+				<type type="document"/>
+			</direct-parameter>
+			<parameter name="to" code="kfil" description="The PNG file to write.">
+				<type type="file"/>
+				<type type="text"/>
+				<cocoa key="to"/>
+			</parameter>
+			<parameter name="width" code="Mwid" type="integer" optional="yes" description="The width of the page in points. The default is 900. The picture has two pixels to the point on a Retina display.">
+				<cocoa key="width"/>
+			</parameter>
+			<parameter name="appearance" code="Mapp" type="text" optional="yes" description="“light” or “dark”. The default is the appearance of the Mac.">
+				<cocoa key="appearance"/>
+			</parameter>
+			<parameter name="stylesheet" code="Mcss" optional="yes" description="A CSS file to show the document in, in place of the stylesheet it would be shown in.">
+				<type type="file"/>
+				<type type="text"/>
+				<cocoa key="stylesheet"/>
+			</parameter>
+			<result type="text" description="The path of the picture."/>
+		</command>
+	</suite>
+</dictionary>
